@@ -1,31 +1,20 @@
 "use client";
 
 import { signIn } from "next-auth/react";
-import { Button } from "@/components/ui/button";
-import { LogIn, ArrowRight } from "lucide-react";
 
-export function SignInButton() {
-  return (
-    <Button
-      onClick={() => signIn("google", { callbackUrl: "/vault" })}
-      variant="outline"
-      className="gap-2"
-    >
-      <LogIn className="h-4 w-4" />
-      Sign in
-    </Button>
-  );
+interface SignInButtonProps {
+  className?: string;
+  children: React.ReactNode;
 }
 
-export function GetStartedButton() {
+export function SignInButton({ className, children }: SignInButtonProps) {
   return (
-    <Button
-      size="lg"
+    <button
+      type="button"
+      className={className}
       onClick={() => signIn("google", { callbackUrl: "/vault" })}
-      className="gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8"
     >
-      Get Started
-      <ArrowRight className="h-4 w-4" />
-    </Button>
+      {children}
+    </button>
   );
 }
