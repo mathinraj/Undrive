@@ -106,7 +106,7 @@ export function VaultHeader({ onMenuToggle }: { onMenuToggle?: () => void }) {
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
-              onClick={() => signOut({ callbackUrl: "/" })}
+              onClick={() => signOut({ callbackUrl: "/goodbye" })}
               className="gap-2 cursor-pointer text-destructive"
             >
               <LogOut className="h-4 w-4" />

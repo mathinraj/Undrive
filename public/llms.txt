@@ -1,0 +1,23 @@
+# Undrive
+
+> Undrive is a free web app that gives you a private vault inside your own Google Drive. Files are stored in Google Drive's hidden appDataFolder, so they never appear in Drive's web UI, search, mobile apps or desktop sync. Only Undrive can open them.
+
+Key facts:
+
+- Sign in with Google. Undrive requests only the drive.appdata scope, so it cannot see or touch your regular Google Drive files.
+- Files transfer directly between your browser and Google's API. Undrive has no file server and never stores, logs or processes your files. The only server-side part is sign-in.
+- Hidden files count toward your normal Google Drive storage quota (15 GB free, or your current plan). There is no Undrive subscription.
+- Features: drag-and-drop upload with progress, folders you can nest, move, copy and rename, grid and list views with search, image and PDF preview, bulk actions, ZIP export of the whole vault, a PIN lock with auto-lock on the device, a trash with 7-day restore, and light, dark and system themes.
+- Honest limit: files are hidden from Drive but not encrypted yet, so Google stores the raw data. End-to-end encryption (AES-256-GCM, vault password, zero-knowledge) is the next planned phase.
+- Leaving: files stay in the hidden folder if you stop using Undrive. Revoking Undrive's access in your Google Account settings deletes the hidden data.
+- Coming next: end-to-end encryption, a Chrome extension, and an Android app planned for the first quarter of 2027. Until then, Undrive works in a phone's browser.
+
+## Docs
+
+- [Homepage](https://undrive-app.vercel.app/): how it works, privacy, roadmap and FAQ
+- [What's new](https://undrive-app.vercel.app/changelog): release notes for every version
+- [Feedback tracker](https://undrive-app.vercel.app/feedback): bug reports and feature requests, and a form to send your own
+
+## Optional
+
+- [Developer](https://mathinraj.is-a.dev/)

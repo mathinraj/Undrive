@@ -1,26 +1,28 @@
-import { Archivo, Geist, Geist_Mono } from "next/font/google";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { SignInButton } from "@/components/sign-in-button";
 import { AuthRedirect } from "@/components/auth-redirect";
 import { TorchHero } from "@/components/landing/torch-hero";
+import { siteFonts } from "@/components/site/fonts";
+import { SiteFooter } from "@/components/site/site-footer";
+import site from "@/components/site/site.module.css";
+import { CURRENT_VERSION } from "@/content/changelog";
+import { AUTHOR, SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import styles from "./landing.module.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  axes: ["wdth"],
-});
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const NAV = [
+  { href: "#how-it-works", label: "How it works" },
+  { href: "#privacy", label: "Privacy" },
+  { href: "#faq", label: "FAQ" },
+  { href: "/changelog", label: "What's new" },
+  { href: "/feedback", label: "Feedback" },
+];
 
 const HIDDEN_FILES = [
   "passport-scan.jpg",
@@ -85,6 +87,25 @@ const FACTS = [
   },
 ];
 
+const ROADMAP = [
+  {
+    name: "End-to-end encryption",
+    status: "Next up",
+    desc: "AES-256-GCM with a vault password only you know. Zero-knowledge, so not even Google could read your files.",
+  },
+  {
+    name: "Chrome extension",
+    status: "Planned",
+    desc: "Right-click to send files to your vault, a quick popup, and a shortcut right inside Google Drive.",
+  },
+  {
+    name: "Android app",
+    status: "Q1 2027",
+    desc: "Currently hiding. More on that in a second.",
+    href: "#android",
+  },
+];
+
 const FAQ_DATA = [
   {
     q: "Can Google see my files?",
@@ -126,16 +147,34 @@ export default function LandingPage() {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     name: "Undrive",
+    headline: "Your Drive, unseen.",
     description:
       "Hidden file storage inside your own Google Drive. Invisible from Drive UI, accessible only through Undrive.",
-    url: "https://undrive-app.vercel.app",
+    url: SITE_URL,
+    image: `${SITE_URL}/opengraph-image`,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Web",
+    browserRequirements: "Requires a modern browser with JavaScript and a Google account",
+    softwareVersion: CURRENT_VERSION,
+    releaseNotes: `${SITE_URL}/changelog`,
+    author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.url },
     offers: {
       "@type": "Offer",
       price: "0",
       priceCurrency: "USD",
     },
+    featureList: [
+      "Hidden storage in Google Drive's appDataFolder, invisible in Drive's web UI, search, mobile apps and desktop sync",
+      "Only the drive.appdata permission, so regular Drive files stay out of reach",
+      "Files transfer directly between the browser and Google, with no Undrive server in between",
+      "Uses your existing Google Drive storage quota",
+      "Folders you can nest, move, copy and rename",
+      "Image and PDF preview in the browser",
+      "Export the whole vault as a ZIP",
+      "PIN lock with auto-lock on the device",
+      "Trash with 7-day restore",
+      "Light, dark and system themes",
+    ],
   };
 
   return (
@@ -151,15 +190,8 @@ export default function LandingPage() {
 
       <AuthRedirect />
 
-      <div
-        className={cn(
-          styles.page,
-          archivo.variable,
-          geist.variable,
-          geistMono.variable
-        )}
-      >
-        <div className={styles.grain} aria-hidden="true" />
+      <div className={cn(site.page, siteFonts)}>
+        <div className={site.grain} aria-hidden="true" />
 
         <TorchHero className={styles.hero}>
           <div className={styles.inkWall} aria-hidden="true">
@@ -174,15 +206,26 @@ export default function LandingPage() {
           </div>
           <div className={styles.torchGlow} aria-hidden="true" />
 
-          <nav className={styles.bar} aria-label="Main navigation">
-            <span className={styles.brand}>
+          <div className={site.bar}>
+            <Link href="/" className={site.brand}>
               <Logo size={26} />
               Undrive
-            </span>
-            <SignInButton className={styles.textLink}>Open your vault</SignInButton>
-          </nav>
+            </Link>
+            <nav className={site.navLinks} aria-label="Main navigation">
+              {NAV.map((item) => (
+                <Link key={item.href} href={item.href}>
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            <SignInButton className={site.textLink}>Open your vault</SignInButton>
+          </div>
 
           <div className={styles.heroCopy}>
+            <a href="#android" className={styles.heroBadge}>
+              <span>Q1 2027</span>
+              Android app, coming out of hiding
+            </a>
             <h1 className={styles.title}>
               <span className={styles.titleSmall}>Your Drive,</span>
               <span className={styles.titleHuge}>unseen.</span>
@@ -196,7 +239,7 @@ export default function LandingPage() {
                 <span className={styles.hintFine}>(psst, move your cursor)</span>
                 <span className={styles.hintTouch}>(psst, tap around)</span>
               </span>
-              <SignInButton className={styles.cta}>Open your vault</SignInButton>
+              <SignInButton className={site.cta}>Open your vault</SignInButton>
             </div>
           </div>
         </TorchHero>
@@ -219,7 +262,7 @@ export default function LandingPage() {
             </div>
           </section>
 
-          <section className={styles.section} aria-label="How it works">
+          <section id="how-it-works" className={styles.section} aria-label="How it works">
             <ol className={styles.moves}>
               {MOVES.map((move) => (
                 <li key={move.word} className={styles.move}>
@@ -231,6 +274,7 @@ export default function LandingPage() {
           </section>
 
           <section
+            id="privacy"
             className={cn(styles.section, styles.facts)}
             aria-labelledby="facts-heading"
           >
@@ -248,6 +292,31 @@ export default function LandingPage() {
           </section>
 
           <section
+            id="roadmap"
+            className={cn(styles.section, styles.roadmap)}
+            aria-labelledby="roadmap-heading"
+          >
+            <h2 id="roadmap-heading" className={styles.heading}>
+              Coming next.
+            </h2>
+            <ol>
+              {ROADMAP.map((item) => (
+                <li key={item.name} className={styles.roadmapItem}>
+                  <span className={styles.roadmapName}>{item.name}</span>
+                  <span className={styles.roadmapStatus}>{item.status}</span>
+                  <p>
+                    {item.href ? <a href={item.href}>{item.desc}</a> : item.desc}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <p className={styles.roadmapNote}>
+              Want something else? <Link href="/feedback#send">Ask for it</Link>.
+            </p>
+          </section>
+
+          <section
+            id="android"
             className={cn(styles.section, styles.android)}
             aria-labelledby="android-heading"
           >
@@ -270,6 +339,7 @@ export default function LandingPage() {
           </section>
 
           <section
+            id="faq"
             className={cn(styles.section, styles.faq)}
             aria-labelledby="faq-heading"
           >
@@ -288,10 +358,7 @@ export default function LandingPage() {
         <section className={styles.close} aria-label="Get started">
           <p>That&apos;s everything. No more big words.</p>
           <SignInButton className={styles.finalLink}>Open your vault</SignInButton>
-          <footer className={styles.footer}>
-            <span>Undrive. Your Drive, unseen.</span>
-            <span>&copy; {new Date().getFullYear()} Undrive</span>
-          </footer>
+          <SiteFooter className={styles.closeFooter} />
         </section>
       </div>
     </>

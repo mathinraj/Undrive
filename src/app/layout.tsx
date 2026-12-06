@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/providers";
+import { AUTHOR, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -15,12 +16,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://undrive-app.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   verification: {
     google: "7OHgQl0_ZtSYxF2eXQIzCUngjx1qjT4jGzC4Nbg8K-Q",
   },
   title: {
-    default: "Undrive — Your Drive, unseen.",
+    default: "Undrive: Your Drive, unseen.",
     template: "%s | Undrive",
   },
   description:
@@ -34,35 +35,25 @@ export const metadata: Metadata = {
     "file vault",
     "Undrive",
   ],
-  authors: [{ name: "Undrive" }],
-  creator: "Undrive",
+  authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
+  creator: AUTHOR.name,
   openGraph: {
-    title: "Undrive — Your Drive, unseen.",
+    title: "Undrive: Your Drive, unseen.",
     description:
       "Hidden file storage inside your own Google Drive. Invisible, private, and free.",
-    url: "https://undrive-app.vercel.app",
     siteName: "Undrive",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Undrive — Hidden storage in your Google Drive",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Undrive — Your Drive, unseen.",
+    title: "Undrive: Your Drive, unseen.",
     description:
       "Hidden file storage inside your own Google Drive. Invisible, private, and free.",
-    images: ["/og-image.png"],
   },
   icons: {
     icon: "/logo.svg",
-    apple: "/logo.svg",
+    apple: "/apple-icon.png",
   },
   robots: {
     index: true,
